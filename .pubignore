@@ -1,0 +1,7 @@
+.dart_tool/
+.github/
+build/
+output/
+example/output/
+test/goldens/failures/
+tool/*.ttf

@@ -1,0 +1,87 @@
+# store_screenshots configuration
+# Docs: https://github.com/sametciftci-dev/store_screenshots
+#
+# Quote colors: in YAML an unquoted # starts a comment.
+
+output: output
+
+# Built-in sizes: iphone_6_9, iphone_6_5, ipad_13, android_phone.
+# Custom size: {id: promo, width: 1080, height: 1920, device: android}
+sizes: [iphone_6_9, iphone_6_5, ipad_13, android_phone]
+
+# Optional. Defaults to every language under texts, in order.
+languages: [en, de, tr]
+
+style:
+  title_color: "#FFFFFF"
+  subtitle_color: "#FFFFFFD9"
+  title_size: 1.0       # multiplier on the default size
+  subtitle_size: 1.0
+  # title_font: fonts/YourFont-Bold.ttf      # any TrueType .ttf
+  # subtitle_font: fonts/YourFont-Regular.ttf
+  frame: true           # false = rounded screenshot, no device frame
+  frame_color: "#16161A"
+  camera: true          # camera cut-out on framed devices
+
+texts:
+  en:
+    today:
+      title: Build habits that stick
+      subtitle: Check off your day in one tap
+    progress:
+      title: See your progress
+      subtitle: Weekly stats at a glance
+    calendar:
+      title: Every day counts
+      subtitle: Your month in one view
+    focus:
+      title: Stay in the zone
+      subtitle: A focus timer for deep work
+  de:
+    today:
+      title: Gewohnheiten, die bleiben
+      subtitle: Hake deinen Tag mit einem Tipp ab
+    progress:
+      title: Sieh deinen Fortschritt
+      subtitle: Wöchentliche Statistiken auf einen Blick
+    calendar:
+      title: Jeder Tag zählt
+      subtitle: Dein ganzer Monat auf einen Blick
+    focus:
+      title: Bleib konzentriert
+      subtitle: Ein Fokus-Timer für tiefe Arbeit
+  tr:
+    today:
+      title: Kalıcı alışkanlıklar edin
+      subtitle: Gününü tek dokunuşla tamamla
+    progress:
+      title: İlerlemeni gör
+      subtitle: Haftalık istatistikler tek bakışta
+    calendar:
+      title: Her gün önemli
+      subtitle: Tüm ayın tek ekranda
+    focus:
+      title: Odakta kal
+      subtitle: Derin çalışma için odak zamanlayıcı
+
+# One entry per store image, in order: 01.png, 02.png, ...
+# source: one PNG, or a map by device: default, phone, tablet,
+#         iphone, android, ipad, or a size id. "{lang}" in a path is
+#         replaced by the language; quote such paths:
+#         source: "screens/{lang}/today.png"
+# background: "#RRGGBB" or {gradient: ["#..", "#.."], angle: 160}
+screens:
+  - source: {phone: screens/today.png, tablet: screens/today_ipad.png}
+    text: today
+    background: {gradient: ["#7B6CF6", "#3F2DB5"], angle: 160}
+  - source: {phone: screens/progress.png, tablet: screens/progress_ipad.png}
+    text: progress
+    background: "#16192B"
+  - source: {phone: screens/calendar.png, tablet: screens/calendar_ipad.png}
+    text: calendar
+    background: {gradient: ["#FF8A5B", "#E0457B"], angle: 150}
+  - source: {phone: screens/focus.png, tablet: screens/focus_ipad.png}
+    text: focus
+    background: "#0F8F7E"
+    style:
+      subtitle_color: "#E6FFFA"
