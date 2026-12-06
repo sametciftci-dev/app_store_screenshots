@@ -36,7 +36,7 @@ void main() {
         'ipad_13',
         'android_phone',
       ]);
-      expect(c.outputDir, p.join('/proj', 'output'));
+      expect(c.outputDir, p.normalize(p.join('/proj', 'output')));
       expect(c.texts['en']!['home']!.subtitle, 'World');
       expect(c.texts['de']!['plain']!.title, 'Nur ein Titel');
       expect(c.texts['de']!['plain']!.subtitle, isNull);
@@ -72,19 +72,19 @@ $_minimal''');
       TargetSize size(String id) => TargetSize.builtInById(id)!;
       expect(
         s.sourceFor(size('iphone_6_9'), 'de'),
-        p.join('/p', 'shots', 'de', 'plain.png'),
+        p.normalize(p.join('/p', 'shots', 'de', 'plain.png')),
       );
       expect(
         s.sourceFor(size('ipad_13'), 'en'),
-        p.join('/p', 'shots', 'plain_ipad.png'),
+        p.normalize(p.join('/p', 'shots', 'plain_ipad.png')),
       );
       expect(
         s.sourceFor(size('android_phone'), 'en'),
-        p.join('/p', 'shots', 'android.png'),
+        p.normalize(p.join('/p', 'shots', 'android.png')),
       );
       expect(
         c.screens[0].sourceFor(size('ipad_13'), 'en'),
-        p.join('/p', 'shots', 'home.png'),
+        p.normalize(p.join('/p', 'shots', 'home.png')),
       );
     });
 
