@@ -1,4 +1,4 @@
-import 'package:store_screenshots/store_screenshots.dart';
+import 'package:app_store_screenshots/app_store_screenshots.dart';
 import 'package:test/test.dart';
 
 void main() {

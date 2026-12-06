@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:args/args.dart';
 import 'package:path/path.dart' as p;
-import 'package:store_screenshots/store_screenshots.dart';
+import 'package:app_store_screenshots/app_store_screenshots.dart';
 
 const version = '0.1.0';
 
@@ -55,13 +55,14 @@ void _usage(ArgParser parser) {
   stdout.writeln('''
 Generate App Store and Google Play images from app screenshots.
 
-Usage: store_screenshots <command> [options]
+Usage: storeshots <command> [options]
+       (also installed as app_store_screenshots)
 
 Commands:
   init     Write an example screenshots.yaml and example screens.
   build    Render output/<lang>/<size>/01.png ...
 
-Run "store_screenshots <command> --help" for command options.''');
+Run "storeshots <command> --help" for command options.''');
 }
 
 Future<void> main(List<String> arguments) async {
@@ -85,7 +86,7 @@ Future<void> main(List<String> arguments) async {
     return;
   }
   if (command['help'] as bool) {
-    stdout.writeln('Usage: store_screenshots ${command.name} [options]\n');
+    stdout.writeln('Usage: storeshots ${command.name} [options]\n');
     stdout.writeln(parser.commands[command.name]!.usage);
     return;
   }
@@ -119,18 +120,14 @@ void _init(ArgResults args) {
   for (final path in written) {
     stdout.writeln('  wrote ${p.relative(path)}');
   }
-  stdout.writeln(
-    '\nNext: edit screenshots.yaml, then run "store_screenshots build".',
-  );
+  stdout.writeln('\nNext: edit screenshots.yaml, then run "storeshots build".');
 }
 
 Future<void> _build(ArgResults args) async {
   final configPath = args['config'] as String;
   final file = File(configPath);
   if (!file.existsSync()) {
-    stderr.writeln(
-      'No $configPath here. Run "store_screenshots init" to create one.',
-    );
+    stderr.writeln('No $configPath here. Run "storeshots init" to create one.');
     exit(66);
   }
   var config = Config.parse(

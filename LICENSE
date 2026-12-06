@@ -22,5 +22,12 @@ SOFTWARE.
 
 ---
 
-The bundled Roboto font (lib/src/fonts/roboto.g.dart) is licensed under the
-Apache License 2.0; see lib/src/fonts/LICENSE-Roboto.txt.
+The bundled Roboto font (Roboto-Bold and Roboto-Regular, version 2.137),
+embedded in lib/src/fonts/roboto.g.dart, is not covered by the MIT License
+above. Its notices, from the font files' own name table:
+
+  Copyright 2011 Google Inc. All Rights Reserved.
+  Licensed under the Apache License, Version 2.0.
+  Roboto is a trademark of Google.
+
+The full Apache License 2.0 text is in lib/src/fonts/LICENSE-Roboto.txt.

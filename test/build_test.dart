@@ -2,12 +2,14 @@ import 'dart:io';
 
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
-import 'package:store_screenshots/store_screenshots.dart';
+import 'package:app_store_screenshots/app_store_screenshots.dart';
 import 'package:test/test.dart';
 
 void main() {
   late Directory dir;
-  setUp(() => dir = Directory.systemTemp.createTempSync('store_screenshots_'));
+  setUp(
+    () => dir = Directory.systemTemp.createTempSync('app_store_screenshots_'),
+  );
   tearDown(() => dir.deleteSync(recursive: true));
 
   test('init writes the example and keeps existing files', () {

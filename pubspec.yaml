@@ -1,10 +1,10 @@
-name: store_screenshots
+name: app_store_screenshots
 description: >-
   A CLI that turns app screenshots into App Store and Google Play images:
   localized captions, backgrounds and a device frame, from one YAML file.
 version: 0.1.0
-repository: https://github.com/sametciftci-dev/store_screenshots
-issue_tracker: https://github.com/sametciftci-dev/store_screenshots/issues
+repository: https://github.com/sametciftci-dev/app_store_screenshots
+issue_tracker: https://github.com/sametciftci-dev/app_store_screenshots/issues
 topics:
   - screenshots
   - app-store
@@ -20,7 +20,8 @@ environment:
   sdk: ^3.8.0
 
 executables:
-  store_screenshots:
+  app_store_screenshots:
+  storeshots: app_store_screenshots
 
 dependencies:
   args: ^2.7.0

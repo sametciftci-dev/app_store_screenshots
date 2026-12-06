@@ -5,8 +5,8 @@
 import 'dart:io';
 
 import 'package:image/image.dart' as img;
-import 'package:store_screenshots/src/text.dart';
-import 'package:store_screenshots/store_screenshots.dart';
+import 'package:app_store_screenshots/src/text.dart';
+import 'package:app_store_screenshots/app_store_screenshots.dart';
 import 'package:test/test.dart';
 
 final _update = Platform.environment['UPDATE_GOLDENS'] == '1';

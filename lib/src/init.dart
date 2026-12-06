@@ -11,8 +11,8 @@ import 'ttf.dart';
 
 /// The `screenshots.yaml` that `init` writes.
 const exampleConfig = r'''
-# store_screenshots configuration
-# Docs: https://github.com/sametciftci-dev/store_screenshots
+# app_store_screenshots configuration
+# Docs: https://github.com/sametciftci-dev/app_store_screenshots
 #
 # Quote colors: in YAML an unquoted # starts a comment.
 
