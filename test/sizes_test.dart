@@ -1,4 +1,5 @@
 import 'package:app_store_screenshots/app_store_screenshots.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 void main() {
@@ -117,7 +118,10 @@ void main() {
       );
       expect(tasks, hasLength(1 * 2 * 4));
       expect(tasks.map((t) => t.lang).toSet(), {'de'});
-      expect(tasks.first.outputPath('out'), 'out/de/ipad_13/01.png');
+      expect(
+        tasks.first.outputPath('out'),
+        p.join('out', 'de', 'ipad_13', '01.png'),
+      );
       expect(tasks.first.caption.title, 'Gewohnheiten, die bleiben');
     });
 

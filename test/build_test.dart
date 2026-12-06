@@ -15,7 +15,9 @@ void main() {
   test('init writes the example and keeps existing files', () {
     final written = runInit(dir.path);
     expect(
-      written.map((f) => p.relative(f, from: dir.path)),
+      written.map(
+        (f) => p.posix.joinAll(p.split(p.relative(f, from: dir.path))),
+      ),
       containsAll([
         'screenshots.yaml',
         'screens/today.png',

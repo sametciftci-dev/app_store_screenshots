@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app_store_screenshots/app_store_screenshots.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 const _minimal = '''
@@ -35,7 +36,7 @@ void main() {
         'ipad_13',
         'android_phone',
       ]);
-      expect(c.outputDir, '/proj/output');
+      expect(c.outputDir, p.join('/proj', 'output'));
       expect(c.texts['en']!['home']!.subtitle, 'World');
       expect(c.texts['de']!['plain']!.title, 'Nur ein Titel');
       expect(c.texts['de']!['plain']!.subtitle, isNull);
@@ -69,12 +70,21 @@ $_minimal''');
       final c = Config.parse(_minimal, baseDir: '/p');
       final s = c.screens[1];
       TargetSize size(String id) => TargetSize.builtInById(id)!;
-      expect(s.sourceFor(size('iphone_6_9'), 'de'), '/p/shots/de/plain.png');
-      expect(s.sourceFor(size('ipad_13'), 'en'), '/p/shots/plain_ipad.png');
-      expect(s.sourceFor(size('android_phone'), 'en'), '/p/shots/android.png');
+      expect(
+        s.sourceFor(size('iphone_6_9'), 'de'),
+        p.join('/p', 'shots', 'de', 'plain.png'),
+      );
+      expect(
+        s.sourceFor(size('ipad_13'), 'en'),
+        p.join('/p', 'shots', 'plain_ipad.png'),
+      );
+      expect(
+        s.sourceFor(size('android_phone'), 'en'),
+        p.join('/p', 'shots', 'android.png'),
+      );
       expect(
         c.screens[0].sourceFor(size('ipad_13'), 'en'),
-        '/p/shots/home.png',
+        p.join('/p', 'shots', 'home.png'),
       );
     });
 
@@ -85,7 +95,7 @@ output: build/store
 sizes: [iphone_6_9, {id: promo, width: 1200, height: 2000, device: android}]
 $_minimal''', baseDir: 'app');
       expect(c.languages, ['de']);
-      expect(c.outputDir, 'app/build/store');
+      expect(c.outputDir, p.join('app', 'build', 'store'));
       expect(c.sizes.last.id, 'promo');
       expect(c.sizes.last.device, DeviceKind.android);
       expect(c.sizes.last.width, 1200);
@@ -153,14 +163,19 @@ $_minimal''', baseDir: 'app');
     });
 
     test('parses the example in README.md', () {
-      final readme = File('README.md').readAsStringSync();
+      final readme = File(
+        'README.md',
+      ).readAsStringSync().replaceAll('\r\n', '\n');
       final match = RegExp(
         r'## Example `screenshots.yaml`\s+```yaml\n([\s\S]*?)```',
       ).firstMatch(readme);
       expect(match, isNotNull);
       final c = Config.parse(match!.group(1)!);
       expect(c.texts['de']!['today']!.title, 'Gewohnheiten, die bleiben');
-      expect(c.screens[1].sources['default'], 'screens/{lang}/focus.png');
+      expect(
+        c.screens[1].sources['default'],
+        p.join('screens', '{lang}', 'focus.png'),
+      );
     });
 
     test('parses the example written by init', () {
